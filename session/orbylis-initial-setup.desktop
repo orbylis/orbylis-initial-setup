@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Orbylis Desktop Initial Setup
+Comment=First boot setup session
+Exec=gnome-session --session=orbylis-initial-setup
+DesktopNames=OrbylisInitialSetup
+Type=Application

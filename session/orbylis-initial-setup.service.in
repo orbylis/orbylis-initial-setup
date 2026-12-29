@@ -1,10 +1,10 @@
 [Unit]
-Description=Oculus Desktop Initial Setup
+Description=Orbylis Desktop Initial Setup
 After=gnome-session-initialized.target
 
 [Service]
 Type=exec
-ExecStart=@bindir@/com.oculusdesktop.initial-setup
+ExecStart=@bindir@/org.orbylis.initial-setup
 # Once setup is finished (or fails) the session ends and greetd shows the greeter or retries setup.
 Restart=no
 Slice=session.slice

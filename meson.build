@@ -1,5 +1,5 @@
 project(
-  'com.oculusdesktop.initial-setup',
+  'org.orbylis.initial-setup',
   'vala', 'c',
   version: '27.0',
 )

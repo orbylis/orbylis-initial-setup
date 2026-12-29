@@ -1,9 +1,9 @@
 #!/usr/bin/python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# SPDX-FileCopyrightText: 2026 Oculus Desktop Project
-"""Privileged half of Oculus Desktop initial setup.
+# SPDX-FileCopyrightText: 2026 Orbylis Desktop Project
+"""Privileged half of Orbylis Desktop initial setup.
 
-Started through pkexec (polkit action com.oculusdesktop.initial-setup.apply). Reads one JSON request on
+Started through pkexec (polkit action org.orbylis.initial-setup.apply). Reads one JSON request on
 stdin, creates the user with systemd-homed (an encrypted LUKS home; unencrypted storage only when the request sets
 allowUnencrypted, otherwise exit status 3), writes the system locale/keyboard defaults and marks the
 setup as done. Nothing from the request is ever put on a command line or logged.
@@ -14,12 +14,12 @@ import re
 import subprocess
 import sys
 
-STAMP_DIR = "/var/lib/oculus"
+STAMP_DIR = "/var/lib/orbylis"
 STAMP = STAMP_DIR + "/initial-setup.done"
 USERNAME_RE = re.compile(r"^[a-z][-a-z0-9_]{0,30}$")
 LOCALE_RE = re.compile(r"^[A-Za-z0-9_.@-]{1,64}$")
 LAYOUT_RE = re.compile(r"^[a-z0-9_]+(\+[A-Za-z0-9_]+)?$")
-RESERVED = {"root", "daemon", "bin", "sys", "nobody", "greetd", "oculus-setup", "liveuser"}
+RESERVED = {"root", "daemon", "bin", "sys", "nobody", "greetd", "orbylis-setup", "liveuser"}
 # An encrypted LUKS home is always tried first. The unencrypted backends are only tried when the request
 # explicitly allows it (the user confirmed in the UI), never silently.
 ENCRYPTED_STORAGES = ["luks"]
@@ -196,7 +196,7 @@ def allocate_subids(user):
     systemd-homed users have no /etc/passwd entry, so nothing allocates the ranges rootless podman (and Toolbox)
     needs. The image ships the script that does it (it also repairs existing users at login). Best effort.
     """
-    subprocess.run(["/usr/libexec/oculus-subids", user], capture_output=True)
+    subprocess.run(["/usr/libexec/orbylis-subids", user], capture_output=True)
 
 
 def register_with_accountsservice(user):
@@ -240,7 +240,7 @@ def write_system_defaults(locale, layouts, left_handed):
         lines += ["[org/gnome/desktop/peripherals/mouse]", "left-handed=true", ""]
     if lines:
         os.makedirs("/etc/dconf/db/local.d", exist_ok=True)
-        with open("/etc/dconf/db/local.d/20-oculus-initial-setup", "w") as handle:
+        with open("/etc/dconf/db/local.d/20-orbylis-initial-setup", "w") as handle:
             handle.write("\n".join(lines))
         subprocess.run(["dconf", "update"], capture_output=True)
 
@@ -251,7 +251,7 @@ def fetch_app_languages():
     The default apps are downloaded from first boot, before anyone picks a language, so Flatpak only fetched the
     system's initial one. The service (from os-image) updates them now that the locale is written. Best effort.
     """
-    subprocess.run(["systemctl", "--no-block", "start", "oculus-flatpak-languages.service"], capture_output=True)
+    subprocess.run(["systemctl", "--no-block", "start", "orbylis-flatpak-languages.service"], capture_output=True)
 
 
 def main():

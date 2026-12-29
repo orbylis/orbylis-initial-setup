@@ -14,7 +14,7 @@ msgstr ""
 "X-Generator: Weblate 4.17\n"
 
 #: data/initial-setup.desktop.in:2 data/initial-setup.metainfo.xml.in:10
-msgid "Set up Oculus Desktop"
+msgid "Set up Orbylis Desktop"
 msgstr ""
 
 #: data/initial-setup.desktop.in:3
@@ -27,7 +27,7 @@ msgstr "Persiapan Awal"
 
 #: data/initial-setup.metainfo.xml.in:12
 msgid ""
-"Runs the first time Oculus Desktop starts after installation: choose a "
+"Runs the first time Orbylis Desktop starts after installation: choose a "
 "language and keyboard layout, name the device and create your user account "
 "with a systemd-homed home directory."
 msgstr ""

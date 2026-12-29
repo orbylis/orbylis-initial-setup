@@ -1,4 +1,0 @@
-[GNOME Session]
-Name=Oculus Desktop Initial Setup
-RequiredComponents=com.oculusdesktop.initial-setup.compositor;org.gnome.SettingsDaemon.MediaKeys;org.gnome.SettingsDaemon.XSettings;com.oculusdesktop.initial-setup;
-DesktopName=OculusInitialSetup

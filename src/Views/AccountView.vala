@@ -333,7 +333,7 @@ public class Installer.AccountView : AbstractInstallerView {
 
     /**
      * Account creation, locale, keyboard and mouse defaults need root: they are done by a small
-     * audited helper started through pkexec (polkit action com.oculusdesktop.initial-setup.apply). It
+     * audited helper started through pkexec (polkit action org.orbylis.initial-setup.apply). It
      * creates the user with systemd-homed and reads its request as JSON on stdin so the password never
      * appears in a command line or environment of this process.
      */
@@ -379,7 +379,7 @@ public class Installer.AccountView : AbstractInstallerView {
         try {
             var process = new Subprocess (
                 SubprocessFlags.STDIN_PIPE | SubprocessFlags.STDOUT_PIPE | SubprocessFlags.STDERR_MERGE,
-                "pkexec", "/usr/libexec/oculus-initial-setup-apply"
+                "pkexec", "/usr/libexec/orbylis-initial-setup-apply"
             );
 
             string? output = null;

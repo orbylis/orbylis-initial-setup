@@ -1,0 +1,4 @@
+[GNOME Session]
+Name=Orbylis Desktop Initial Setup
+RequiredComponents=org.orbylis.initial-setup.compositor;org.gnome.SettingsDaemon.MediaKeys;org.gnome.SettingsDaemon.XSettings;org.orbylis.initial-setup;
+DesktopName=OrbylisInitialSetup

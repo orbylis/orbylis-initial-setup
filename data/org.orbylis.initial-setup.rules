@@ -1,12 +1,12 @@
-// The first-boot setup session runs as the dedicated, locked-down `oculus-setup` system user. It may only
+// The first-boot setup session runs as the dedicated, locked-down `orbylis-setup` system user. It may only
 // run the setup helper and name the machine; the helper itself refuses to run once setup is done.
 polkit.addRule(function(action, subject) {
-    if (subject.user != "oculus-setup" || !subject.local) {
+    if (subject.user != "orbylis-setup" || !subject.local) {
         return polkit.Result.NOT_HANDLED;
     }
 
     switch (action.id) {
-        case "com.oculusdesktop.initial-setup.apply":
+        case "org.orbylis.initial-setup.apply":
         case "org.freedesktop.hostname1.set-hostname":
         case "org.freedesktop.hostname1.set-static-hostname":
             return polkit.Result.YES;

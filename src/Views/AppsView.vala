@@ -1,15 +1,15 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
 /**
  * Shown after "Finish Setup" while the default apps are still downloading. The download is done by the system service
- * oculus-flatpak-preinstall (see oculus-desktop/os-image), which reports here through a status file. Setup can always
+ * orbylis-flatpak-preinstall (see orbylis/os-image), which reports here through a status file. Setup can always
  * be finished when the download fails or does not move: the service keeps retrying after login.
  */
 public class Installer.AppsView : AbstractInstallerView {
-    private const string STATUS_PATH = "/run/oculus-preinstall/status.json";
+    private const string STATUS_PATH = "/run/orbylis-preinstall/status.json";
     private const int POLL_MILLISECONDS = 500;
     // Offer to go on without the apps when nothing has happened for this long
     private const int STALL_SECONDS = 60;
@@ -138,7 +138,7 @@ public class Installer.AppsView : AbstractInstallerView {
         }
     }
 
-    // False when there is no status file: not an Oculus image, or the service has not started
+    // False when there is no status file: not an Orbylis image, or the service has not started
     private static bool read_status (out string state, out double fraction) {
         state = "";
         fraction = 0;

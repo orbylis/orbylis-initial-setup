@@ -19,7 +19,7 @@
 
 public class Installer.App : Gtk.Application {
     construct {
-        application_id = "com.oculusdesktop.initial-setup";
+        application_id = "org.orbylis.initial-setup";
         flags = ApplicationFlags.FLAGS_NONE;
         Intl.setlocale (LocaleCategory.ALL, "");
     }

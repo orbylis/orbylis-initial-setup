@@ -441,7 +441,7 @@ void test_create_account () {
     assert_true (first.get_boolean_member ("leftHanded"));
     assert_false (first.get_boolean_member ("allowUnencrypted"));
     // The password travels on standard input only
-    assert_cmpstr (slurp ("arguments").strip (), CompareOperator.EQ, "/usr/libexec/oculus-initial-setup-apply");
+    assert_cmpstr (slurp ("arguments").strip (), CompareOperator.EQ, "/usr/libexec/orbylis-initial-setup-apply");
 
     var finish = button (view, "Finish Setup");
     var content = field (view, "Full Name");

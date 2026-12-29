@@ -1,8 +1,8 @@
 [Desktop Entry]
-Name=Set up Oculus Desktop
+Name=Set up Orbylis Desktop
 Comment=Set up the system
-Exec=com.oculusdesktop.initial-setup
-Icon=com.oculusdesktop.initial-setup
+Exec=org.orbylis.initial-setup
+Icon=org.orbylis.initial-setup
 Terminal=false
 Type=Application
 StartupNotify=true

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Oculus Desktop
+ * Copyright 2025 Orbylis Desktop
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -7,12 +7,12 @@
  * Shown during first-run setup on a Secure Boot machine with hardware that needs one of the bundled drivers (NVIDIA
  * graphics, a Razer keyboard or mouse, the Xbox wireless adapter). Those kernel modules are signed
  * with the Universal Blue module key, which Secure Boot only trusts after a one-time approval at the next restart.
- * The key is queued for approval by /usr/libexec/oculus-nvidia-mok (a root service, early at boot), so this page
+ * The key is queued for approval by /usr/libexec/orbylis-nvidia-mok (a root service, early at boot), so this page
  * only has to tell the user what to expect. The password is fixed and public on purpose (it only proves that
- * someone is at the keyboard); keep in sync with oculus-nvidia-mok and oculus-settings-system.
+ * someone is at the keyboard); keep in sync with orbylis-nvidia-mok and orbylis-settings-system.
  */
 public class Installer.NvidiaView : AbstractInstallerView {
-    private const string STATUS_PATH = "/run/oculus/mok-status.json";
+    private const string STATUS_PATH = "/run/orbylis/mok-status.json";
     private const string MOK_PASSWORD = "universalblue";
 
     private static string hardware () {
@@ -35,7 +35,7 @@ public class Installer.NvidiaView : AbstractInstallerView {
             names += _("the Xbox Wireless Adapter");
         }
 
-        // Empty when only the removal of the earlier Oculus key is queued
+        // Empty when only the removal of the earlier Orbylis key is queued
         return names.length > 0 ? string.joinv (", ", names) : _("NVIDIA graphics");
     }
 

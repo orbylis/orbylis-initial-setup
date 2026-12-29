@@ -1,9 +1,9 @@
 [Unit]
-Description=Oculus Desktop Initial Setup
+Description=Orbylis Desktop Initial Setup
 DefaultDependencies=no
 
 Requisite=gnome-session-initialized.target
 PartOf=gnome-session-initialized.target
 Before=gnome-session-initialized.target
 
-Wants=com.oculusdesktop.initial-setup.compositor@wayland.service com.oculusdesktop.initial-setup.service
+Wants=org.orbylis.initial-setup.compositor@wayland.service org.orbylis.initial-setup.service

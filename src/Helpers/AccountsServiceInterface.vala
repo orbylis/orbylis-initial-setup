@@ -1,4 +1,4 @@
-[DBus (name = "io.elementary.SettingsDaemon.AccountsService")]
+[DBus (name = "org.orbylis.SettingsDaemon.AccountsService")]
 public interface Installer.AccountsService : Object {
     public struct KeyboardLayout {
         public string backend;

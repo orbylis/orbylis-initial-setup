@@ -2,18 +2,18 @@
 <!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1.0/policyconfig.dtd">
 <policyconfig>
-  <vendor>Oculus Desktop Project</vendor>
-  <vendor_url>https://oculusdesktop.com/</vendor_url>
+  <vendor>Orbylis Desktop Project</vendor>
+  <vendor_url>https://orbylis.org/</vendor_url>
 
-  <action id="com.oculusdesktop.initial-setup.apply">
-    <description>Set up Oculus Desktop</description>
+  <action id="org.orbylis.initial-setup.apply">
+    <description>Set up Orbylis Desktop</description>
     <message>Authentication is required to create the first user account</message>
-    <icon_name>com.oculusdesktop.initial-setup</icon_name>
+    <icon_name>org.orbylis.initial-setup</icon_name>
     <defaults>
       <allow_any>no</allow_any>
       <allow_inactive>no</allow_inactive>
       <allow_active>auth_admin</allow_active>
     </defaults>
-    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/oculus-initial-setup-apply</annotate>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/orbylis-initial-setup-apply</annotate>
   </action>
 </policyconfig>

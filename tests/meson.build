@@ -1,6 +1,6 @@
 test('helper compiles',
     find_program('python3'),
-    args: ['-m', 'py_compile', meson.project_source_root() / 'helper' / 'oculus-initial-setup-apply'],
+    args: ['-m', 'py_compile', meson.project_source_root() / 'helper' / 'orbylis-initial-setup-apply'],
     # keeps the compiled file out of the source tree
     env: {'PYTHONPYCACHEPREFIX': meson.current_build_dir() / 'pycache'},
 )

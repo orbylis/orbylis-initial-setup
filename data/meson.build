@@ -22,7 +22,7 @@ install_data(
 )
 
 install_data(
-    '../helper/oculus-initial-setup-apply',
+    '../helper/orbylis-initial-setup-apply',
     install_dir: get_option('libexecdir'),
     install_mode: 'rwxr-xr-x'
 )
