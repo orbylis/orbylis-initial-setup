@@ -26,6 +26,7 @@ ENCRYPTED_STORAGES = ["luks"]
 UNENCRYPTED_STORAGES = ["subvolume", "directory"]
 # Exit status telling the caller that an encrypted home could not be created and nothing was changed
 EXIT_NO_ENCRYPTION = 3
+CREATE_TIMEOUT = 600
 GIB = 1 << 30
 # Space the operating system keeps on the volume that also holds the home image: updates stage a whole new
 # image next to the running one, and Flatpak and Podman live there too.
@@ -157,7 +158,12 @@ def create_home(user, real, password, locale, allow_unencrypted=False):
                 pass  # fall back to homectl's own default rather than failing account creation
         if locale:
             command.append("--language=" + locale)
-        result = subprocess.run(command, env=env, capture_output=True, text=True)
+        try:
+            # homectl asks again for a password it rejects, and nobody is there to answer
+            result = subprocess.run(command, env=env, capture_output=True, text=True, timeout=CREATE_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            subprocess.run(["homectl", "remove", user], capture_output=True)
+            fail("homectl create did not finish; the password may have been rejected")
         if result.returncode == 0:
             print("home-storage: " + storage)
             return

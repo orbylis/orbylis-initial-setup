@@ -391,6 +391,18 @@ void test_account_form () {
     assert_true (finish.sensitive);
     assert_true (window.default_widget == finish);
 
+    // What systemd-homed would refuse cannot be chosen: a password with the username in it, typed in either order
+    password.text = "kimexample-Orbit-93-quartz";
+    confirm.text = password.text;
+    assert_false (finish.sensitive);
+    password.text = "tangled-Orbit-93-quartz";
+    confirm.text = password.text;
+    assert_true (finish.sensitive);
+    username.text = "tangled";
+    assert_false (finish.sensitive);
+    username.text = "kimexample";
+    assert_true (finish.sensitive);
+
     device.text = "!!!";
     assert_false (finish.sensitive);
     device.text = "Den PC";

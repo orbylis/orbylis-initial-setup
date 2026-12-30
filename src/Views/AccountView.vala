@@ -156,6 +156,8 @@ public class Installer.AccountView : AbstractInstallerView {
 
         username_entry.changed.connect (() => {
             username_entry.is_valid = check_username ();
+            // The password may not contain the username
+            pw_entry.is_valid = check_password ();
             update_finish_button ();
         });
 
@@ -194,7 +196,8 @@ public class Installer.AccountView : AbstractInstallerView {
 
             var pwquality = new PasswordQuality.Settings ();
             void* error;
-            var quality = pwquality.check (pw_entry.text, null, null, out error);
+            // systemd-homed refuses what pwquality refuses, so a password it would reject cannot be chosen here
+            var quality = pwquality.check (pw_entry.text, null, username_entry.text, out error);
 
             if (quality >= 0) {
                 pw_entry.set_icon_from_icon_name (Gtk.EntryIconPosition.SECONDARY, "process-completed-symbolic");
@@ -219,7 +222,7 @@ public class Installer.AccountView : AbstractInstallerView {
 
                 queue_announce (pw_entry, pw_error_revealer.label);
             }
-            return true;
+            return quality >= 0;
         }
 
         return false;
