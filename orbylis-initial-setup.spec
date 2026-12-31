@@ -9,6 +9,8 @@ URL:            https://github.com/orbylis/orbylis-initial-setup
 # This spec lives in the source repository; the archive is "git archive" of the released commit
 Source0:        %{name}-%{version}.tar.gz
 
+# The account form needs a dictionary to accept a password, in its test too
+BuildRequires:  cracklib-dicts
 BuildRequires:  dbus-daemon
 BuildRequires:  meson
 BuildRequires:  gcc
@@ -38,6 +40,7 @@ BuildRequires:  pkgconfig(xkbregistry)
 Requires:       systemd
 Requires:       polkit
 Requires:       python3
+Requires:       cracklib-dicts
 Requires:       dconf
 Requires:       gnome-session
 Requires:       gnome-settings-daemon

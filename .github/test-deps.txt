@@ -1,0 +1,2 @@
+# The account form test needs a dictionary to score a password
+cracklib-dicts
